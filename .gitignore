@@ -4,3 +4,6 @@
 *.tfstate.*
 crash.log
 *.tfvars
+# Acces cluster Kubernetes
+.kube/
+kubeconfig*
