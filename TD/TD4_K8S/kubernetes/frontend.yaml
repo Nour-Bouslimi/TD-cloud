@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: mon-frontend
+  labels:
+    app: mon-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mon-frontend
+  template:
+    metadata:
+      labels:
+        app: mon-frontend
+    spec:
+      containers:
+      - name: mon-frontend
+        image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/frontend-2026:bouslimi
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mon-frontend
+spec:
+  selector:
+    app: mon-frontend
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+    protocol: TCP
